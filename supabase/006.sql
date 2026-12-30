@@ -1,0 +1,11 @@
+begin;
+alter table prayer_sessions add column important boolean default false,add column hidden boolean default false;
+alter table user_settings add column no_memories boolean default false;
+create view memories with(security_invoker=true) as select id,owner,day,important,hidden from prayer_sessions where not hidden;
+grant select on memories to authenticated;
+create table memory_reflections(id uuid primary key default gen_random_uuid(),owner uuid not null references auth.users on delete cascade,session uuid not null references prayer_sessions on delete cascade,day date not null,created timestamptz not null default now(),body text not null);
+alter table memory_reflections enable row level security;
+create index on memory_reflections(owner,session);
+grant select,insert,update,delete on memory_reflections to authenticated;
+create policy mine on memory_reflections for all to authenticated using(owner=auth.uid()) with check(owner=auth.uid() and exists(select from prayer_sessions where id=session and owner=auth.uid()));
+commit;

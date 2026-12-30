@@ -1,0 +1,42 @@
+{
+  "name": "namiot",
+  "version": "1.0.0",
+  "description": "Namiot Spotkania — PWA do osobistej modlitwy i prowadzenia dziennika",
+  "scripts": {
+    "test": "node --test tests/db.mjs",
+    "dev": "next dev",
+    "build": "next build --webpack && node offline.mjs",
+    "test:ui": "node tests/ui.mjs",
+    "test:offline": "node tests/offline.mjs",
+    "test:features": "node tests/features.mjs",
+    "test:modules": "node tests/modules.mjs",
+    "test:moments": "node tests/moments.mjs chrome",
+    "test:webkit": "node tests/moments.mjs webkit",
+    "test:push": "node --test tests/push.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/lora": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "prettier": "^3.10.3",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "web-push": "^4.0.0"
+  }
+}

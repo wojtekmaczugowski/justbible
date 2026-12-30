@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+test-results
+*.tsbuildinfo
+
+# Dane tekstowe dostarczane lokalnie wyłącznie na podstawie licencji
+/public/bt-test/*.json

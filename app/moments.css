@@ -1,0 +1,766 @@
+main:has(.momentRail) header {
+  margin-bottom: 13px;
+}
+.momentRail,
+.reactionRow {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  padding: 7px 0 16px;
+}
+.momentRail::-webkit-scrollbar,
+.reactionRow::-webkit-scrollbar {
+  display: none;
+}
+.momentRail button {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  max-width: 96px;
+  scroll-snap-align: start;
+}
+.ringPic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff30;
+  padding: 3px;
+}
+.ringPic .avatar,
+.ringPic > img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  min-height: 0;
+}
+.ringPic .avatar img,
+.ringPic i img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ringPic i {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: -2px;
+  right: -3px;
+  width: 27px;
+  height: 27px;
+  background: #282623;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #050505;
+}
+.ringPic.unseen {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px #e6b35d27;
+}
+.ringPic.unseen:after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 7px #f4bf6c45;
+  animation: pulseGlow 2.8s infinite alternate;
+  pointer-events: none;
+}
+.myRing .ringPic {
+  border-color: #e8d5b55c;
+}
+.myRing .avatar {
+  background: linear-gradient(145deg, #413a31, #151412);
+}
+.myRing .avatar svg {
+  display: none;
+}
+.myRing .ringPic > svg {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  color: var(--gold);
+  filter: drop-shadow(0 1px 5px #000);
+}
+.myRing i {
+  color: #15110c;
+  background: var(--gold);
+  animation: pulseGlow 2.5s ease infinite alternate;
+}
+.myRing i svg {
+  width: 16px;
+  stroke-width: 2.5;
+}
+.railInvite .ringPic {
+  border-style: dashed;
+  background: #101010;
+  color: #ddd;
+}
+@keyframes pulseGlow {
+  to {
+    transform: scale(1.055);
+    box-shadow: 0 0 13px #d1ab6f63;
+  }
+}
+.bibleYet {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 23px;
+  background:
+    radial-gradient(ellipse at 87% 35%, #68462588, transparent 58%),
+    linear-gradient(115deg, #181613, #211d19);
+  padding: 19px 18px;
+  box-shadow: inset 0 0 0 1px #e8d5b521;
+  min-height: 164px;
+  display: flex;
+  align-items: center;
+}
+.beam {
+  position: absolute;
+  inset: -90px -50%;
+  background: linear-gradient(
+    110deg,
+    transparent 40%,
+    #ffda9911,
+    transparent 60%
+  );
+  animation: sheen 9s infinite alternate;
+  z-index: -1;
+}
+@keyframes sheen {
+  from {
+    transform: translateX(-22%);
+  }
+  to {
+    transform: translateX(32%);
+  }
+}
+.bibleYet h2 {
+  font-size: clamp(1.62rem, 6.6vw, 2.1rem);
+  letter-spacing: -0.06em;
+  margin: 0 0 5px;
+  line-height: 1.14;
+  font-weight: 625;
+}
+.bibleYet p {
+  color: #cecbc7;
+  font-size: 0.87rem;
+  line-height: 1.35;
+  max-width: 16ch;
+  margin-bottom: 15px;
+  text-wrap: balance;
+}
+.bibleYet .primary {
+  border-radius: 30px;
+  width: max-content;
+  font-size: 0.87rem;
+  min-height: 43px;
+  padding: 10px 15px;
+  gap: 8px;
+}
+.bibleYet .primary svg {
+  width: 18px;
+}
+.polaroids {
+  position: absolute;
+  right: 4%;
+  top: 0;
+  width: 42%;
+  height: 100%;
+  z-index: -1;
+}
+.polaroids button {
+  position: absolute;
+  top: 15%;
+  right: 3%;
+  height: 72%;
+  width: 70%;
+  border: 3px solid #c9b8a4;
+  background: #211e1a;
+  border-radius: 15px;
+  transform: rotate(9deg);
+  box-shadow: 0 10px 19px #0007;
+  overflow: hidden;
+}
+.polaroids button:first-child {
+  transform: rotate(-12deg);
+  right: 27%;
+  top: 11%;
+  border-color: #98887a;
+}
+.polaroids img,
+.polaroids .loading {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.studyBlock,
+.wordBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wordBlock .hero {
+  margin-top: 14px;
+  min-height: 201px;
+  padding: 13px 17px 19px;
+  flex: 1;
+}
+.wordBlock blockquote {
+  font-size: clamp(1.24rem, 5.4vw, 1.7rem);
+  margin: auto 0 10px;
+  max-width: 72%;
+}
+.primary.start {
+  min-height: 52px;
+  margin: 0;
+  padding: 10px 16px;
+  display: grid;
+  grid-template-columns: 26px 1fr 26px;
+  gap: 6px;
+  border-radius: 16px;
+  font-size: clamp(0.95rem, 4.1vw, 1.05rem);
+  font-weight: 630;
+  letter-spacing: -0.035em;
+  color: #20170d;
+  background: linear-gradient(110deg, #f9e8ca, #f0d4a9 65%, #eac58c);
+  box-shadow:
+    inset 0 1px 0 #fff8,
+    0 6px 25px #e6ad5320;
+}
+.primary.start .logo {
+  width: 26px;
+  height: 26px;
+}
+.startArrow {
+  justify-self: end;
+  width: 22px;
+}
+.primary.start small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #614826;
+  font-size: 0.73rem;
+  letter-spacing: 0;
+  font-weight: 550;
+  margin-top: 3px;
+}
+@media (max-width: 659px) {
+  .todayPair {
+    margin-bottom: 17px;
+  }
+}
+@media (min-width: 920px) {
+  .primary.start {
+    min-height: 56px;
+    padding-inline: 18px;
+  }
+}
+@media (max-width: 355px) {
+  .primary.start {
+    padding-inline: 10px;
+    grid-template-columns: 26px 1fr 26px;
+    font-size: 0.94rem;
+  }
+}
+nav button.cameraNav {
+  color: #19140f;
+  font-weight: 600;
+  position: relative;
+}
+nav .cameraNav > svg {
+  color: #18140e;
+  width: 57px;
+  height: 57px;
+  padding: 15px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow:
+    0 0 0 5px #161513,
+    0 1px 22px #edcc8f3d;
+  stroke-width: 1.9;
+}
+nav .cameraNav span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.momentsFeed {
+  margin: auto;
+  max-width: 610px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.momentsFeed .card {
+  margin: 0;
+}
+.emptyMom {
+  text-align: center;
+  padding: 24px;
+}
+.momentPost {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  scroll-margin-top: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.momentImage {
+  border-radius: 23px;
+  position: relative;
+  background: #141312;
+  overflow: hidden;
+  touch-action: manipulation;
+  aspect-ratio: 3/4;
+  max-height: 66dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.momentImage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.momentImage > span:not(.loading, .missing) {
+  z-index: 2;
+  filter: drop-shadow(0 3px 20px #0009);
+}
+.momentImage span svg {
+  width: 80px;
+  height: 80px;
+}
+.momentText {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.momentText p {
+  color: #f4f3ef;
+}
+.reactionRow {
+  padding-bottom: 4px;
+  gap: 7px;
+  align-items: center;
+}
+.reactionRow > * {
+  flex: none;
+}
+.reply {
+  font-size: 0.82rem;
+  color: #c9c4bb;
+}
+.reply img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+dialog:has(.momentViewer),
+dialog.lens {
+  inset: 0;
+  max-height: 100dvh;
+  height: 100dvh;
+  max-width: none;
+  width: 100%;
+  background: #030303;
+  margin: 0;
+  border-radius: 0;
+  overscroll-behavior: contain;
+}
+dialog:has(.momentViewer) > section {
+  height: 100%;
+  background: #030303;
+  padding: 0;
+  border: 0;
+}
+dialog:has(.momentViewer) > section > .between {
+  display: none;
+}
+.momentViewer,
+.cameraBody {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 560px);
+  height: 100%;
+  padding: calc(10px + env(safe-area-inset-top)) 14px
+    calc(13px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.momentViewer .momentPost {
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  gap: 8px;
+}
+.momentViewer .momentImage {
+  flex: 1;
+  min-height: 90px;
+  max-height: none;
+  aspect-ratio: auto;
+}
+.momentViewer .momentImage img {
+  object-fit: contain;
+}
+.momentViewer .momentText {
+  overflow: auto;
+  max-height: 30dvh;
+}
+.momentViewer.clean
+  :is(.momentAuthor, .momentText, .viewerTop, .viewerFoot, .postMenu) {
+  display: none;
+}
+.momentViewer.clean {
+  padding: 0;
+}
+.momentViewer .postMenu {
+  position: absolute;
+  z-index: 4;
+  right: 15px;
+  top: 110px;
+  padding: 15px;
+  background: #222;
+  border-radius: 18px;
+}
+.lens {
+  color: #fff;
+}
+.lens .icon,
+.lens .gallery {
+  border: none;
+  background: none;
+  width: 48px;
+  height: 48px;
+}
+.lensTop strong {
+  font-size: 1rem;
+}
+.lens .icon svg,
+.lens .gallery svg {
+  width: 26px;
+  height: 26px;
+}
+.cameraStage {
+  position: relative;
+  background: #151515;
+  isolation: isolate;
+  border-radius: 28px;
+  overflow: hidden;
+  min-height: 0;
+  flex: 1;
+  max-height: min(132vw, 710px);
+  margin: auto 0;
+}
+.cameraStage video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+}
+.cameraStage.selfie {
+  max-height: min(94vw, 520px);
+}
+.cameraStage > img {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 29%;
+  aspect-ratio: 3/4;
+  box-shadow: 0 0 0 3px #111;
+}
+.lensError {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  position: absolute;
+  inset: 0;
+  gap: 17px;
+  text-align: center;
+  padding: 15px;
+  background: #121212;
+  color: #d4d0ca;
+}
+.lensError > svg {
+  width: 45px;
+  height: 45px;
+}
+.shootOptions,
+.shootRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.shootRow {
+  justify-content: space-evenly;
+  padding: 6px 0 14px;
+}
+.shootRow > *:not(.shutter) {
+  min-width: 58px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+}
+.gallery {
+  position: relative;
+  font-size: 0.73rem;
+  color: white;
+  gap: 5px;
+}
+.shutter {
+  height: 78px;
+  width: 78px;
+  border: 4px solid white;
+  padding: 4px;
+  background: white;
+  background-clip: content-box;
+  border-radius: 50%;
+}
+.shutter:active {
+  transform: scale(0.88);
+}
+.review {
+  height: auto;
+  min-height: 100%;
+  padding-bottom: calc(30px + env(safe-area-inset-bottom));
+}
+.captured {
+  max-height: 43dvh;
+  object-fit: contain;
+  background: #121212;
+}
+.review summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.summaryCam {
+  min-height: 144px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(#0005, #000a),
+    url(/mom-0.webp) center 52% / cover;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.summaryCam > svg {
+  width: 42px;
+  height: 42px;
+}
+.summaryCam img {
+  height: 190px;
+}
+.momentIntro.welcome {
+  background: #090806;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.momentIntro .stack {
+  background: linear-gradient(transparent, #090806 32%);
+  z-index: 1;
+  gap: 12px;
+  padding-top: 34px;
+}
+.momentIntro .stack p {
+  text-wrap: balance;
+}
+.introPhotos {
+  position: relative;
+  margin: 20px 0;
+  flex: 1;
+  width: min(100%, 440px);
+  min-height: 165px;
+}
+.introPhotos img {
+  width: 46%;
+  height: min(78%, 325px);
+  position: absolute;
+  left: 1%;
+  top: 10%;
+  box-shadow: 0 8px 26px #0009;
+  border: 2px solid #bba78f;
+}
+.introPhotos img:nth-child(2) {
+  left: 52%;
+}
+.introPhotos img:nth-child(3) {
+  left: 27%;
+  top: 18%;
+}
+.introPhotos > svg {
+  position: absolute;
+  bottom: 2%;
+  left: calc(50% - 27px);
+  width: 54px;
+  height: 54px;
+  background: var(--gold);
+  color: #15110c;
+  border-radius: 50%;
+  padding: 14px;
+  animation: pulseGlow 1.8s infinite alternate;
+}
+.alarm {
+  background: #1b1916;
+  border-radius: 15px;
+  padding: 8px 16px;
+}
+.alarm .stack {
+  padding: 10px 0;
+}
+@media (min-width: 660px) {
+  .todayPair {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 19px;
+  }
+  .todayPair .bibleYet {
+    flex: 1;
+    min-height: 228px;
+    padding: 22px;
+    align-items: flex-end;
+  }
+  .todayPair .polaroids {
+    height: 65%;
+    top: 0;
+    width: 48%;
+    right: 6%;
+  }
+  .wordBlock .hero {
+    margin: 0;
+  }
+  .wordBlock .hero {
+    min-height: 212px;
+  }
+
+  .momentRail {
+    gap: 20px;
+    padding: 10px 0 22px;
+  }
+  .ringPic {
+    width: 74px;
+    height: 74px;
+  }
+  .wordBlock blockquote {
+    font-size: 1.42rem;
+  }
+}
+@media (min-width: 920px) {
+  nav button.cameraNav {
+    background: var(--gold);
+    border-radius: 15px;
+    margin-block: 7px;
+  }
+  nav button.cameraNav > svg {
+    height: 25px;
+    width: 25px;
+    box-shadow: none;
+    padding: 0;
+  }
+  nav button.cameraNav span {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .todayPair .hero {
+    background-position: 72% center;
+  }
+
+  .wordBlock blockquote {
+    font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  }
+}
+@media (min-width: 1200px) {
+  .todayPair .bibleYet {
+    padding: 28px;
+  }
+  .todayPair .polaroids {
+    height: 79%;
+    width: 50%;
+    top: 4%;
+  }
+  .todayPair .hero {
+    padding: 20px 23px;
+  }
+  .bibleYet p {
+    font-size: 0.96rem;
+    max-width: 17ch;
+  }
+  .todayPair .bibleYet p {
+    margin-bottom: 25px;
+  }
+}
+
+.summaryCam {
+  position: relative;
+  isolation: isolate;
+}
+.summaryCam video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main
+    :is(
+      button.card,
+      .bookCard,
+      .start,
+      .momentRail > button,
+      .line,
+      .chapters > button,
+      .month > button,
+      .momentImage,
+      .bibleYet .primary
+    ) {
+    transition:
+      transform 320ms cubic-bezier(0.2, 0.72, 0.24, 1),
+      background-color 240ms ease,
+      opacity 240ms ease;
+  }
+  main
+    :is(
+      button.card,
+      .bookCard,
+      .start,
+      .momentRail > button,
+      .line,
+      .chapters > button,
+      .month > button,
+      .momentImage,
+      .bibleYet .primary
+    ):active {
+    transform: scale(0.983);
+    transition-duration: 140ms;
+  }
+}

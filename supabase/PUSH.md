@@ -1,0 +1,11 @@
+# Push w Supabase · konfiguracja testów na iPhonie
+
+Wariant hostowany zastępuje minutowe wykonywanie worker.mjs. Nie uruchamiaj obu harmonogramów jednocześnie. Wdrożenie wymaga dostępu do docelowego projektu Supabase.
+
+1. Po migracjach 001–008 uruchom raz 009.sql i 010.sql. Dla nowej instalacji zastosuj cały zestaw w kolejności. Skonfiguruj adres witryny i dozwolony powrót w Supabase Auth. Włącz logowanie e-mailem i hasłem. Przy większej liczbie rejestracji skonfiguruj SMTP.
+2. Wdróż moment-image z weryfikacją użytkownika i push-dispatch z ustawieniem verify_jwt=false z config.toml. Wyłącznie ta druga funkcja przyjmuje wywołania Cron z osobnym sekretem sprawdzanym przez dispatch_config. Nie wpisuj prywatnych kluczy do aplikacji ani do kodu.
+3. W push-cron.sql zastąp wszystkie wystąpienia PROJECT_REF rzeczywistym identyfikatorem i wykonaj w SQL Editor. Sprawdź obecność zadania namiot-dispatch, odpowiedzi HTTP 200 w net._http_response oraz wynik select public.push_public_key() po pierwszej minucie. Nie wypisuj nagłówków, kluczy prywatnych ani zawartości Vault.
+4. Przed kompilacją ustaw NEXT_PUBLIC_SUPABASE_URL i NEXT_PUBLIC_SUPABASE_ANON_KEY. Pozostaw NEXT_PUBLIC_VAPID_KEY puste, bo aplikacja pobiera klucz publiczny z bazy. Funkcja zapisuje pierwszą parę w Vault. Utrata lub zmiana pary wymaga ponownego zarejestrowania urządzeń. Przy migracji istniejących subskrypcji zachowaj dotychczasową parę VAPID.
+5. Udostępnij witrynę tylko autoryzowanym testerom. Na każdym iPhonie otwórz adres w Safari i wybierz Udostępnij → Dodaj do ekranu początkowego. Uruchom aplikację z ikony. Utwórz indywidualne konto, potwierdź adres i zaloguj się hasłem w aplikacji.
+6. Dotknij dzwonka, wybierz „Włącz push na urządzeniu” i zezwól na powiadomienia. Wybierz „Wyślij test na ten telefon” i zablokuj ekran. Sprawdź odbiór oraz otwarcie Moments po dotknięciu wiadomości. W razie problemu sprawdź ustawienia powiadomień i tryb skupienia iOS, stan Cron, odpowiedzi funkcji i liczbę prób. Pole sent oznacza zakończenie obsługi kolejki. Nie potwierdza wyświetlenia na telefonie.
+7. Dodaj znajomego, zaakceptuj zaproszenie z drugiego konta i udostępnij zdjęcie wyłącznie temu odbiorcy. Sprawdź powiadomienie, reakcję selfie i cofnięcie publikacji. Codzienne przypomnienie BibleYet? skonfiguruj osobno.

@@ -1,0 +1,11 @@
+[functions.push-dispatch]
+# Requests are authenticated against a Vault token before any jobs run.
+verify_jwt = false
+
+[functions.moment-image]
+# Authorization is checked with the caller's JWT by Storage gateway RPC.
+verify_jwt = false
+
+[functions.reading-refs]
+# Public calendar metadata. The function checks the app publishable API key.
+verify_jwt = false
